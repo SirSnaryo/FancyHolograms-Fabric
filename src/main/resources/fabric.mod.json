@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "fancyhologramsfabric",
+  "version": "${version}",
+  "name": "FancyHolograms (Fabric)",
+  "description": "Create text, item and block holograms in singleplayer and LAN worlds.",
+  "authors": ["SirSnaryo", "Oliver"],
+  "contact": {
+    "homepage": "https://modrinth.com/project/fancyholograms-fabric",
+    "sources": "https://modrinth.com/project/fancyholograms-fabric/versions"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["xyz.sirsnaryo.fancyhologramsfabric.FancyHologramsFabric"]
+  },
+  "mixins": ["fancyhologramsfabric.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

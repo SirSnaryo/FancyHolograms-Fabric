@@ -1,0 +1,48 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+group = project.maven_group
+version = project.mod_version
+base { archivesName = project.archives_base_name }
+
+sourceSets.main.java.srcDir(project.minecraft_version == '26.4' ? 'src/26_4/java' : 'src/26_1_26_3/java')
+
+repositories {
+    mavenCentral()
+}
+
+def fabricApiByMinecraft = [
+    '26.4': '0.169.3+26.4',
+    '26.3': '0.169.0+26.3',
+    '26.2': '0.161.1+26.2',
+    '26.1.2': '0.154.2+26.1.2',
+    '26.1.1': '0.145.4+26.1.1',
+    '26.1': '0.145.4+26.1.1'
+]
+def fabricApiVersion = project.findProperty('fabric_api_version') ?: fabricApiByMinecraft[project.minecraft_version]
+if (fabricApiVersion == null) {
+    throw new GradleException("Unsupported Minecraft target ${project.minecraft_version}; pass -Pfabric_api_version=... to select Fabric API manually.")
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabricApiVersion}"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', project.minecraft_version
+    filesMatching('fabric.mod.json') { expand 'version': project.version, 'minecraft_version': project.minecraft_version }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+
+jar {
+    from('LICENSE') { rename { "${it}_${project.base.archivesName.get()}" } }
+}
